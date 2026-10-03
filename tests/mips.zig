@@ -133,7 +133,7 @@ test "both axes odd meets at a corner of nine parents" {
     // 3x3 halves to 1x1, so the single child covers every texel. Eight are
     // zero and one is 9, which averages to 1: a filter that took four would
     // give 2 and one that overran its buffer would not get here at all.
-    var source = [_]u8{0} ** (3 * 3 * 4);
+    var source: [3 * 3 * 4]u8 = @splat(0);
     source[(2 * 3 + 2) * 4] = 9;
     var destination: [4]u8 = undefined;
     try ktx.halve(&destination, &source, 3, 3, .data);
